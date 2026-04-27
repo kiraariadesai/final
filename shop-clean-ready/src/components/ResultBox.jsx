@@ -26,7 +26,7 @@ export default function ResultBox({ co2, purchaseType, itemData }) {
       {purchaseType === 'used' && (
         <div className="secondhand-note">
           <strong>Why so low?</strong> Because this item already existed, no new fabric
-          had to be produced — and production is where most of a garment's carbon comes from.
+          had to be produced, and production is where most of a garment's carbon comes from.
           Choosing second-hand is one of the most impactful choices you can make.
         </div>
       )}

@@ -46,7 +46,7 @@ export default function LogItem() {
 
         <h2>LOG A NEW ITEM</h2>
         <p>
-          Enter your item's details below. The calculator only needs three things —
+          Enter your item's details below. The calculator only needs three things:
           material, weight, and whether it's new or second-hand.
         </p>
 
@@ -79,7 +79,7 @@ export default function LogItem() {
               <option value="">Select material...</option>
               {MATERIALS.map(m => <option key={m}>{m}</option>)}
             </select>
-            <p className="form-hint">Check the tag inside your clothing — it lists the fabric content.</p>
+            <p className="form-hint">Check the tag inside your clothing, it lists the fabric content.</p>
           </div>
 
           <div className="form-group">
@@ -119,7 +119,7 @@ export default function LogItem() {
               <label htmlFor="type-used">Second-hand / Thrifted</label>
             </div>
             <p className="form-hint">
-              Second-hand items have a much lower footprint — the fabric already exists,
+              Second-hand items have a much lower footprint, the fabric already exists,
               so no new production emissions.
             </p>
           </div>

@@ -89,7 +89,7 @@ export default function PieChart({ items }) {
       row.append('span')
         .style('font-size', '0.85rem')
         .style('color', '#1e1e1e')
-        .text(`${d.label} — ${d.value} item${d.value !== 1 ? 's' : ''}`)
+        .text(`${d.label}: ${d.value} item${d.value !== 1 ? 's' : ''}`)
     })
 
   }, [items])

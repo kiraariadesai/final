@@ -48,19 +48,19 @@ export default function MyCloset() {
 
         <div className="stats-strip">
           <div className="stat-card">
-            <div className="stat-number">{items.length || '—'}</div>
+            <div className="stat-number">{items.length || ':'}</div>
             <div className="stat-label">Items logged</div>
           </div>
           <div className="stat-card">
-            <div className="stat-number">{items.length > 0 ? totalCO2.toFixed(1) : '—'}</div>
+            <div className="stat-number">{items.length > 0 ? totalCO2.toFixed(1) : ':'}</div>
             <div className="stat-label">kg CO₂e total</div>
           </div>
           <div className="stat-card">
-            <div className="stat-number">{items.length > 0 ? avgCO2.toFixed(1) : '—'}</div>
+            <div className="stat-number">{items.length > 0 ? avgCO2.toFixed(1) : ':'}</div>
             <div className="stat-label">kg CO₂e per item</div>
           </div>
           <div className="stat-card">
-            <div className="stat-number">{items.length > 0 ? usedPct + '%' : '—'}</div>
+            <div className="stat-number">{items.length > 0 ? usedPct + '%' : ':'}</div>
             <div className="stat-label">Second-hand items</div>
           </div>
         </div>
