@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import PieChart from '../components/PieChart.jsx'
+import ItemTypeIcon from '../components/ItemTypeIcon.jsx'
 
 export default function MyCloset() {
   const [items, setItems] = useState(() => {
@@ -45,7 +46,7 @@ export default function MyCloset() {
       <main id="content">
 
         <h2>MY CLOSET OVERVIEW</h2>
-        <p>Here's a breakdown of the carbon footprint of everything you've logged.</p>
+        <p className="page-lead">Here's a breakdown of the carbon footprint of everything you've logged.</p>
 
         <div className="stats-strip">
           <div className="stat-card">
@@ -116,8 +117,15 @@ export default function MyCloset() {
             <tbody>
               {items.map((item, index) => (
                 <tr key={index}>
-                  <td>{item.name}</td>
-                  <td>{item.type}</td>
+                  <td>
+                    <span className="item-cell-with-icon">
+                      <span className="item-type-icon-wrap" title={item.type || 'Other'}>
+                        <ItemTypeIcon type={item.type} size={22} />
+                      </span>
+                      <span>{item.name}</span>
+                    </span>
+                  </td>
+                  <td>{item.type || 'Other'}</td>
                   <td>{item.material}</td>
                   <td>
                     <span className={item.purchaseType === 'used' ? 'badge badge-used' : 'badge badge-retail'}>

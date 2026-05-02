@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import ResultBox from '../components/ResultBox.jsx'
+import ItemTypeIcon from '../components/ItemTypeIcon.jsx'
 import { calculateCarbon, MATERIALS, ITEM_TYPES } from '../data/carbonData.js'
 
 export default function LogItem() {
@@ -45,7 +46,7 @@ export default function LogItem() {
       <main id="content">
 
         <h2>LOG A NEW ITEM</h2>
-        <p>
+        <p className="page-lead">
           Enter your item's details below. The calculator only needs three things:
           material, weight, and whether it's new or second-hand.
         </p>
@@ -53,7 +54,7 @@ export default function LogItem() {
         <div className="form-section">
           <div className="form-group">
             <label htmlFor="item-name">
-              Item Name <span style={{ fontWeight: 'normal', color: '#888' }}>(optional)</span>
+              Item Name <span className="label-optional">(optional)</span>
             </label>
             <input
               type="text"
@@ -65,12 +66,23 @@ export default function LogItem() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="item-type">
-              Item Type <span style={{ fontWeight: 'normal', color: '#888' }}>(optional)</span>
+            <label>
+              Item Type <span className="label-optional">(optional)</span>
             </label>
-            <select id="item-type" value={type} onChange={e => setType(e.target.value)}>
-              {ITEM_TYPES.map(t => <option key={t}>{t}</option>)}
-            </select>
+            <p className="form-hint type-picker-hint">Tap a category to tag your item for your closet.</p>
+            <div className="type-picker" role="group" aria-label="Item type">
+              {ITEM_TYPES.map(t => (
+                <button
+                  key={t}
+                  type="button"
+                  className={`type-picker-btn ${type === t ? 'active' : ''}`}
+                  onClick={() => setType(t)}
+                >
+                  <ItemTypeIcon type={t} size={26} />
+                  <span>{t}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="form-group">
