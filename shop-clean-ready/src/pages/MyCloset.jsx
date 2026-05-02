@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
+import PieChart from '../components/PieChart.jsx'
 
 export default function MyCloset() {
   const [items, setItems] = useState(() => {
@@ -70,7 +71,7 @@ export default function MyCloset() {
             <h2>NEW VS. SECOND-HAND</h2>
             <p>How much of your closet was thrifted or bought second-hand?</p>
             <div className="chart-wrap" style={{ maxWidth: '360px' }}>
-              <p className="loading">Pie chart placeholder: visualization coming soon.</p>
+              <PieChart items={items} />
             </div>
 
             <h2>CO₂ BY MATERIAL</h2>
